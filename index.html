@@ -81,18 +81,20 @@
             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
             top: 50%;
             left: 50%;
+            transform-origin: center center;
             opacity: 0;
+        }
+
+        .petal.show {
             animation: petal-grow 0.5s ease forwards;
         }
 
         @keyframes petal-grow {
             0% {
                 opacity: 0;
-                transform: scale(0);
             }
             100% {
                 opacity: 1;
-                transform: scale(1);
             }
         }
     </style>
@@ -114,10 +116,13 @@
             
             // Set the rotation and position directly in the style
             petal.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-110px)`;
-            petal.style.transformOrigin = 'center center';
-            petal.style.animationDelay = `${1 + (i * 0.08)}s`;
             
             petalsContainer.appendChild(petal);
+            
+            // Add the animation class after a delay
+            setTimeout(() => {
+                petal.classList.add('show');
+            }, 1000 + (i * 80));
         }
     </script>
 </body>
